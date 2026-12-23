@@ -30,9 +30,22 @@ def parse_line(line: str) -> tuple[str, str]:
     return parts[0], (parts[1] if len(parts) > 1 else "default")
 
 
+def _check_js_runtime() -> None:
+    """YouTube requires solving a JS challenge; without a runtime yt-dlp gets
+    throttled/limited formats. deno is yt-dlp's recommended runtime."""
+    import shutil
+
+    if not any(shutil.which(r) for r in ("deno", "node", "bun", "qjs")):
+        print(
+            "WARNING: no JavaScript runtime found -- YouTube downloads will be slow or "
+            "low-quality. Install deno:  brew install deno   (macOS)"
+        )
+
+
 def download(url: str, layout: str = "default", root: Path = STREAMS_DIR, max_height: int = 1080) -> SessionMeta:
     import yt_dlp
 
+    _check_js_runtime()
     with yt_dlp.YoutubeDL({"quiet": True, "skip_download": True}) as ydl:
         info = ydl.extract_info(url, download=False)
     vid = info["id"]
@@ -47,8 +60,9 @@ def download(url: str, layout: str = "default", root: Path = STREAMS_DIR, max_he
             "format": f"bv*[height<={max_height}][ext=mp4]+ba[ext=m4a]/b[height<={max_height}]/b",
             "merge_output_format": "mp4",
             "outtmpl": str(out_dir / "video.%(ext)s"),
-            "quiet": True,
-            "noprogress": True,
+            # Show the progress bar: multi-hour 1080p streams are 1-4 GB each.
+            "quiet": False,
+            "noprogress": False,
         }
         with yt_dlp.YoutubeDL(opts) as ydl:
             ydl.download([url])

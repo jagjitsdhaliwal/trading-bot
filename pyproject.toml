@@ -22,7 +22,7 @@ extraction = [
     "anthropic>=1.0",
     "databento>=0.50",
     "faster-whisper>=1.1",
-    "yt-dlp>=2025.1.1",
+    "yt-dlp[default]>=2025.1.1",  # [default] bundles yt-dlp-ejs (YouTube JS challenge solver; needs deno)
 ]
 
 [dependency-groups]
