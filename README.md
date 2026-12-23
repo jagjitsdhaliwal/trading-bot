@@ -255,6 +255,29 @@ numbers as the default ($2,000 max loss / $3,000 target). This is the most
 important number in the report: a strategy can be net profitable and still
 have been disqualified from an evaluation along the way.
 
+## Learning a strategy from live-trading streams (Phase 1)
+
+`extract_streams.py` turns recorded YouTube live-trading streams into a
+structured trade log (see `docs/STREAM_STRATEGY_ROADMAP.md` for the full plan).
+
+```bash
+uv sync --extra extraction            # yt-dlp, faster-whisper, anthropic, databento
+ant auth login                        # or set ANTHROPIC_API_KEY in .env
+# set DATABENTO_API_KEY in .env (for aligning stream time to CME time)
+
+# streams.txt: one URL per line, optionally followed by a layout name
+uv run python extract_streams.py download streams.txt
+uv run python extract_streams.py calibrate <video_id> --at 1800 --layout mytrader
+uv run python extract_streams.py run --whisper-model medium   # 'large-v3' on a GPU
+uv run python extract_streams.py export
+```
+
+Needs `ffmpeg` on PATH. Per stream, output goes to `data/streams/<id>/`:
+`transcript.txt`, `trades.json`, chart `frames/` around each fill, and
+`report.md` with a timestamped "watch" link per trade so you can check them.
+Layouts (`extraction/layouts/*.json`) say where the broker position panel and
+chart are on screen. Make one per trader and check it with `calibrate`.
+
 ## Running the live paper-trading loop
 
 This is fully operational today — no Tradovate API access needed. It polls

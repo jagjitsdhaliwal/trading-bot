@@ -13,7 +13,7 @@ wheels/
 .env
 
 # Local data / generated output
-data/
+/data/
 logs/
 *.db
 *.db-wal

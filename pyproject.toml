@@ -16,6 +16,15 @@ dependencies = [
     "yfinance>=1.7.0",
 ]
 
+[project.optional-dependencies]
+# Phase 1: stream -> trade extraction (`uv sync --extra extraction`)
+extraction = [
+    "anthropic>=1.0",
+    "databento>=0.50",
+    "faster-whisper>=1.1",
+    "yt-dlp>=2025.1.1",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
