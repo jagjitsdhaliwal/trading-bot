@@ -217,3 +217,32 @@ def excursions(bars: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp, entry
 
 def window(bars: pd.DataFrame, ts: pd.Timestamp, seconds: int) -> pd.DataFrame:
     return bars.loc[ts: ts + timedelta(seconds=seconds)]
+
+
+FEATURE_DOCS: dict[str, str] = {
+    "price": "last 1s close",
+    "dist_ema9_atr": "(price - EMA9 of 1m closes) / 1m ATR",
+    "dist_ema20_atr": "(price - EMA20 of 1m closes) / 1m ATR",
+    "ema_trend": "+1 if EMA9 > EMA20 on 1m, -1 if below",
+    "ema9_slope_atr": "change in 1m EMA9 over last 5 minutes / ATR (trend strength)",
+    "ret_30s_atr": "price change over last 30s / ATR", "ret_1m_atr": "price change over last 1m / ATR",
+    "ret_5m_atr": "price change over last 5m / ATR", "ret_15m_atr": "price change over last 15m / ATR",
+    "rvol_5m": "volume last 5m vs average 5m volume over the last hour (1 = normal)",
+    "vol_burst_30s": "volume last 30s vs average 30s volume over last 5m",
+    "mins_since_open": "minutes since 09:30 ET (negative = pre-market)",
+    "atr_1m": "14-period ATR of 1m bars, in points",
+    "dist_vwap_atr": "(price - RTH VWAP) / ATR", "dist_vwap_globex_atr": "(price - Globex-session VWAP) / ATR",
+    "day_range_pos": "0 = at low of day, 1 = at high of day (RTH so far)",
+    "dist_vwap_ticks": "price - RTH VWAP, in ticks",
+    "dist_onh_ticks": "price - overnight high, ticks", "dist_onl_ticks": "price - overnight low, ticks",
+    "dist_orh_ticks": "price - 15-min opening range high, ticks (after 09:45)",
+    "dist_orl_ticks": "price - 15-min opening range low, ticks (after 09:45)",
+    "dist_hod_ticks": "price - RTH high of day so far, ticks", "dist_lod_ticks": "price - RTH low of day so far, ticks",
+    "dist_pdh_ticks": "price - prior day RTH high, ticks", "dist_pdl_ticks": "price - prior day RTH low, ticks",
+    "dist_pdc_ticks": "price - prior day RTH close, ticks",
+    "nearest_level_ticks": "absolute distance to the nearest of the levels above, ticks",
+    "last1m_body_frac": "last closed 1m bar: (close-open)/(high-low); +1 strong up bar, -1 strong down bar",
+    "last1m_upper_wick_frac": "last closed 1m bar upper wick as fraction of its range",
+    "last1m_lower_wick_frac": "last closed 1m bar lower wick as fraction of its range",
+    "in_rth": "1 during 09:30-16:00 ET",
+}

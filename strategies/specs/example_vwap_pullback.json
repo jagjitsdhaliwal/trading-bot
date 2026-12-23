@@ -1,0 +1,38 @@
+{
+  "name": "example_vwap_pullback",
+  "version": 1,
+  "instrument": "MES",
+  "description": "PLACEHOLDER to exercise the pipeline (backtest, paper, reports) before Phase 2 produces the trader's real spec. Not the trader's strategy and not expected to be profitable.",
+  "session": {"start": "09:35", "end": "11:30", "flatten": "15:55"},
+  "setups": [
+    {
+      "name": "long_vwap_pullback",
+      "side": "long",
+      "when": [
+        {"feature": "ema_trend", "op": "==", "value": 1},
+        {"feature": "ema9_slope_atr", "op": ">", "value": 0.3},
+        {"feature": "dist_vwap_ticks", "op": "between", "value": [-2, 4]},
+        {"feature": "last1m_lower_wick_frac", "op": ">", "value": 0.3}
+      ],
+      "stop": {"ticks": 8},
+      "target": {"r": 1.5},
+      "breakeven_after_ticks": 6,
+      "max_hold_s": 900
+    },
+    {
+      "name": "short_vwap_pullback",
+      "side": "short",
+      "when": [
+        {"feature": "ema_trend", "op": "==", "value": -1},
+        {"feature": "ema9_slope_atr", "op": "<", "value": -0.3},
+        {"feature": "dist_vwap_ticks", "op": "between", "value": [-4, 2]},
+        {"feature": "last1m_upper_wick_frac", "op": ">", "value": 0.3}
+      ],
+      "stop": {"ticks": 8},
+      "target": {"r": 1.5},
+      "breakeven_after_ticks": 6,
+      "max_hold_s": 900
+    }
+  ],
+  "risk": {"contracts": 1, "max_trades_per_day": 6, "cooldown_s": 120, "max_consecutive_losses": 3}
+}

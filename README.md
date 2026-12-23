@@ -278,6 +278,32 @@ Needs `ffmpeg` on PATH. Per stream, output goes to `data/streams/<id>/`:
 Layouts (`extraction/layouts/*.json`) say where the broker position panel and
 chart are on screen. Make one per trader and check it with `calibrate`.
 
+## Phases 2-5: research, backtest, paper/live, daily review (`scalp.py`)
+
+```bash
+uv sync --all-extras
+uv run python scalp.py --help
+```
+
+- **Phase 2 (research):** `dataset` -> `annotate` -> `mine` -> `propose` -> `validate`.
+  Turns the extracted trades into a draft strategy spec
+  (`strategies/specs/drafts/`), checked against holdout streams the strategy
+  never saw.
+- **Phase 3 (backtest):** `backtest` / `stability` run a spec on Databento
+  1-second bars with conservative fills: next-bar entries, a target only fills
+  if price trades through it, the stop wins if stop and target are hit in the
+  same bar, plus per-contract fees.
+- **Phase 4 (live):** `live SPEC` (paper broker by default; `--replay DATE` for a
+  dry run). Sends Telegram/email alerts on every fill and risk event.
+- **Phase 5 (report):** `report --date D --spec SPEC --review --email`. Builds
+  stats and charts, then gets an AI review with up to 3 proposals, each
+  backtested on prior days and **never applied automatically**.
+
+Strategies are JSON specs (`scalper/spec.py`), not code. The backtester and
+live loop share one engine (`scalper/engine.py`), and a test confirms they
+make identical trades. `strategies/specs/example_vwap_pullback.json` is a
+placeholder for testing the plumbing, not the trader's strategy.
+
 ## Running the live paper-trading loop
 
 This is fully operational today — no Tradovate API access needed. It polls
