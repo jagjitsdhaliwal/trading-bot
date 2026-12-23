@@ -23,3 +23,6 @@ logs/
 # macOS
 .DS_Store
 
+
+# Your personal stream list
+streams.txt

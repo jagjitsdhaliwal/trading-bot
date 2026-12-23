@@ -1,0 +1,5 @@
+# Copy to streams.txt and list one recorded live-stream URL per line.
+# Optionally add a layout name after the URL (see extraction/layouts/).
+# Lines starting with # are ignored.
+https://www.youtube.com/watch?v=VIDEO_ID_1
+https://www.youtube.com/watch?v=VIDEO_ID_2   mytrader

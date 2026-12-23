@@ -32,6 +32,10 @@ STREAMS = ingest.STREAMS_DIR
 
 
 def cmd_download(args: argparse.Namespace) -> None:
+    if not Path(args.urls).exists():
+        console.print(f"[red]{args.urls} not found.[/] Create it with one YouTube URL per line "
+                      "(see streams.example.txt), e.g.:  cp streams.example.txt streams.txt")
+        sys.exit(1)
     for line in ingest.read_url_list(args.urls):
         url, layout = ingest.parse_line(line)
         try:
