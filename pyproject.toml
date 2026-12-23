@@ -25,6 +25,16 @@ extraction = [
     "yt-dlp[default]>=2025.1.1",  # [default] bundles yt-dlp-ejs (YouTube JS challenge solver; needs deno)
 ]
 
+# Phases 2-5: research, scalping backtester, live loop, reports
+# (`uv sync --all-extras`)
+research = [
+    "anthropic>=1.0",
+    "databento>=0.50",
+    "matplotlib>=3.9",
+    "pyarrow>=15",
+    "scikit-learn>=1.5",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
