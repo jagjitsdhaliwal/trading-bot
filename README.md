@@ -255,6 +255,21 @@ numbers as the default ($2,000 max loss / $3,000 target). This is the most
 important number in the report: a strategy can be net profitable and still
 have been disqualified from an evaluation along the way.
 
+## Autopilot (no manual steps)
+
+Put stream URLs in `streams.txt` and fill in `.env` (Claude + Databento keys), then:
+
+```bash
+./autopilot.sh          # runs everything in the background
+./autopilot.sh status   # progress
+```
+
+It downloads the streams, detects each trader's screen layout with Claude
+vision, extracts the trades and, once there's enough data (at least 40 trades from
+at least 3 streams), drafts, validates and backtests a strategy. Results go to
+`data/autopilot/summary.md`, and you get a notification when it finishes.
+It never places trades.
+
 ## Learning a strategy from live-trading streams (Phase 1)
 
 `extract_streams.py` turns recorded YouTube live-trading streams into a
